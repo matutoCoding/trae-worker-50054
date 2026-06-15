@@ -1,0 +1,29 @@
+@use '@/styles/variables.scss' as *;
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 16rpx;
+  border-radius: $radius-sm;
+  font-weight: $font-weight-medium;
+  white-space: nowrap;
+}
+
+.sizeSm {
+  padding: 2rpx 12rpx;
+
+  .text {
+    font-size: $font-size-xs;
+  }
+}
+
+.sizeMd {
+  .text {
+    font-size: $font-size-sm;
+  }
+}
+
+.text {
+  font-size: $font-size-sm;
+  line-height: 1.4;
+}

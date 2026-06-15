@@ -1,0 +1,337 @@
+.container {
+  min-height: 100vh;
+  background: #F5F7F3;
+  padding-bottom: 180rpx;
+}
+
+.header {
+  background: linear-gradient(135deg, #FF8A50 0%, #FF6D00 100%);
+  padding: 40rpx 32rpx 48rpx;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '🎒';
+    position: absolute;
+    font-size: 280rpx;
+    right: -40rpx;
+    top: -60rpx;
+    opacity: 0.1;
+  }
+}
+
+.headerTitle {
+  font-size: 38rpx;
+  font-weight: 700;
+  margin-bottom: 8rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.headerSubtitle {
+  font-size: 24rpx;
+  opacity: 0.88;
+  position: relative;
+  z-index: 1;
+}
+
+.progressWrap {
+  position: relative;
+  z-index: 1;
+  margin-top: 28rpx;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 20rpx;
+  padding: 20rpx 24rpx;
+  backdrop-filter: blur(10px);
+}
+
+.progressHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.progressLabel {
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.progressPercent {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.progressBar {
+  height: 16rpx;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #fff 0%, #FFF3E0 100%);
+  border-radius: 10rpx;
+  transition: width 0.4s ease;
+}
+
+.statRow {
+  display: flex;
+  gap: 16rpx;
+  padding: 0 24rpx;
+  margin-top: -28rpx;
+  position: relative;
+  z-index: 2;
+}
+
+.statBox {
+  flex: 1;
+  background: #fff;
+  border-radius: 18rpx;
+  padding: 20rpx 16rpx;
+  text-align: center;
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.statBoxNum {
+  font-size: 34rpx;
+  font-weight: 700;
+  margin-bottom: 4rpx;
+}
+
+.statBoxLabel {
+  font-size: 22rpx;
+  color: #86909C;
+}
+
+.content {
+  padding: 24rpx;
+}
+
+.tabs {
+  display: flex;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 8rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  overflow-x: auto;
+  gap: 8rpx;
+}
+
+.tabItem {
+  flex: 1;
+  padding: 18rpx 12rpx;
+  text-align: center;
+  border-radius: 14rpx;
+  font-size: 26rpx;
+  color: #4E5969;
+  font-weight: 500;
+  transition: all 0.2s;
+  white-space: nowrap;
+  min-width: 120rpx;
+}
+
+.tabActive {
+  background: linear-gradient(135deg, #2E7D32 0%, #66BB6A 100%);
+  color: #fff;
+  box-shadow: 0 6rpx 16rpx rgba(46, 125, 50, 0.25);
+}
+
+.categoryCard {
+  background: #fff;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.categoryHeader {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 28rpx;
+  gap: 16rpx;
+  background: #FAFBFC;
+  border-bottom: 2rpx solid #F2F3F5;
+}
+
+.categoryIcon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  flex-shrink: 0;
+}
+
+.categoryInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.categoryName {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1D2129;
+  margin-bottom: 4rpx;
+}
+
+.categoryProgress {
+  font-size: 22rpx;
+  color: #86909C;
+}
+
+.categoryPercent {
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.equipList {
+  padding: 4rpx 0;
+}
+
+.equipItem {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 28rpx;
+  gap: 20rpx;
+  border-bottom: 2rpx solid #F7F8FA;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.checkBox {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  border: 4rpx solid #C9CDD4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.checkBox.checked {
+  background: linear-gradient(135deg, #2E7D32 0%, #66BB6A 100%);
+  border-color: #2E7D32;
+  box-shadow: 0 4rpx 12rpx rgba(46, 125, 50, 0.3);
+}
+
+.checkIcon {
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.equipInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.equipName {
+  font-size: 28rpx;
+  color: #1D2129;
+  font-weight: 500;
+  margin-bottom: 6rpx;
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.importanceTag {
+  font-size: 20rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 16rpx;
+  font-weight: 500;
+}
+
+.importanceTag.required {
+  background: rgba(245, 34, 45, 0.1);
+  color: #F5222D;
+}
+
+.importanceTag.recommended {
+  background: rgba(250, 173, 20, 0.12);
+  color: #D48806;
+}
+
+.importanceTag.optional {
+  background: rgba(134, 144, 156, 0.12);
+  color: #86909C;
+}
+
+.equipDesc {
+  font-size: 22rpx;
+  color: #86909C;
+}
+
+.equipCount {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.countReady {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.countReady.complete {
+  color: #2E7D32;
+}
+
+.countReady.partial {
+  color: #FAAD14;
+}
+
+.countReady.none {
+  color: #F5222D;
+}
+
+.countTotal {
+  font-size: 22rpx;
+  color: #86909C;
+}
+
+.bottomBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  padding: 20rpx 24rpx calc(20rpx + env(safe-area-inset-bottom));
+  display: flex;
+  gap: 16rpx;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.06);
+  z-index: 100;
+}
+
+.btnOutline {
+  flex: 1;
+  padding: 22rpx;
+  border-radius: 48rpx;
+  border: 2rpx solid #2E7D32;
+  color: #2E7D32;
+  font-size: 28rpx;
+  font-weight: 600;
+  text-align: center;
+  background: #fff;
+}
+
+.btnPrimary {
+  flex: 1;
+  padding: 22rpx;
+  border-radius: 48rpx;
+  background: linear-gradient(135deg, #2E7D32 0%, #66BB6A 100%);
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 8rpx 24rpx rgba(46, 125, 50, 0.3);
+}
