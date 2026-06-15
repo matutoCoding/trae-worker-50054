@@ -44,10 +44,10 @@ const EquipmentPage: React.FC = () => {
   }, [allEquipments]);
 
   const filteredCategories = useMemo(() => {
-    if (activeTab === 'all') return equipmentCategories;
+    if (activeTab === 'all') return equipmentCategories || [];
     const filtered: EquipmentCategory[] = [];
-    equipmentCategories.forEach(cat => {
-      const matchedItems = cat.items.filter(item => item.category === activeTab);
+    (equipmentCategories || []).forEach(cat => {
+      const matchedItems = (cat.items || []).filter(item => item.category === activeTab);
       if (matchedItems.length > 0) {
         filtered.push({
           ...cat,
@@ -57,6 +57,11 @@ const EquipmentPage: React.FC = () => {
     });
     return filtered;
   }, [equipmentCategories, activeTab]);
+
+  const currentTabLabel = useMemo(() => {
+    const matched = tabs.find(t => t.key === activeTab);
+    return matched ? matched.label : '装备';
+  }, [activeTab]);
 
   const toggleCheck = (equipId: string) => {
     setCheckedItems(prev => {
@@ -172,79 +177,101 @@ const EquipmentPage: React.FC = () => {
         {filteredCategories.length > 0 ? (
           filteredCategories.map(category => {
             const catProgress = getCategoryProgress(category);
+            const safeItems = category.items || [];
             return (
-              <View key={category.id} className={styles.categoryCard}>
+              <View key={category.id || Math.random().toString(36)} className={styles.categoryCard}>
                 <View className={styles.categoryHeader}>
                   <View
                     className={styles.categoryIcon}
-                    style={{ background: categoryIconColors[category.id] || '#F2F3F5' }}
+                    style={{ background: categoryIconColors[category.id] || 'linear-gradient(135deg, #F2F3F5 0%, #E5E6EB 100%)' }}
                   >
-                    <Text>{category.icon}</Text>
+                    <Text>{category.icon || '📦'}</Text>
                   </View>
                   <View className={styles.categoryInfo}>
-                    <Text className={styles.categoryName}>{category.name}</Text>
+                    <Text className={styles.categoryName}>{category.name || '未命名分类'}</Text>
                     <Text className={styles.categoryProgress}>
                       已备 {catProgress.ready}/{catProgress.total} 件
+                      {safeItems.length === 0 && ' · 分类为空'}
                     </Text>
                   </View>
                   <Text className={styles.categoryPercent} style={{
-                    color: catProgress.percent >= 100 ? '#2E7D32' :
+                    color: safeItems.length === 0 ? '#C9CDD4' :
+                      catProgress.percent >= 100 ? '#2E7D32' :
                       catProgress.percent >= 60 ? '#FAAD14' : '#F5222D'
                   }}>
-                    {catProgress.percent}%
+                    {safeItems.length === 0 ? '—' : `${catProgress.percent}%`}
                   </Text>
                 </View>
-                <View className={styles.equipList}>
-                  {category.items.map(equip => {
-                    const isChecked = checkedItems.has(equip.id);
-                    const importanceColor = getImportanceColor(equip.importance);
-                    return (
-                      <View
-                        key={equip.id}
-                        className={styles.equipItem}
-                        onClick={() => toggleCheck(equip.id)}
-                      >
-                        <View className={classnames(styles.checkBox, {
-                          [styles.checked]: isChecked || equip.prepared >= equip.quantity
-                        })}>
-                          {(isChecked || equip.prepared >= equip.quantity) && (
-                            <Text className={styles.checkIcon}>✓</Text>
-                          )}
-                        </View>
-                        <View className={styles.equipInfo}>
-                          <Text className={styles.equipName}>
-                            {equip.name}
-                            <Text
-                              className={classnames(styles.importanceTag, getImportanceClass(equip.importance))}
-                              style={!styles[equip.importance] ? { background: `${importanceColor}15`, color: importanceColor } : undefined}
-                            >
-                              {getImportanceText(equip.importance)}
+                {safeItems.length > 0 ? (
+                  <View className={styles.equipList}>
+                    {safeItems.map(equip => {
+                      const isChecked = checkedItems.has(equip.id);
+                      const importanceColor = getImportanceColor(equip.importance);
+                      return (
+                        <View
+                          key={equip.id || `${category.id}-${equip.name}`}
+                          className={styles.equipItem}
+                          onClick={() => equip.id && toggleCheck(equip.id)}
+                        >
+                          <View className={classnames(styles.checkBox, {
+                            [styles.checked]: isChecked || (equip.prepared || 0) >= (equip.quantity || 0)
+                          })}>
+                            {(isChecked || (equip.prepared || 0) >= (equip.quantity || 0)) && (
+                              <Text className={styles.checkIcon}>✓</Text>
+                            )}
+                          </View>
+                          <View className={styles.equipInfo}>
+                            <Text className={styles.equipName}>
+                              {equip.name || '未命名装备'}
+                              <Text
+                                className={classnames(styles.importanceTag, getImportanceClass(equip.importance))}
+                                style={!styles[equip.importance] ? { background: `${importanceColor}15`, color: importanceColor } : undefined}
+                              >
+                                {getImportanceText(equip.importance)}
+                              </Text>
                             </Text>
-                          </Text>
-                          <Text className={styles.equipDesc}>
-                            {equip.notes || equip.subCategory || '标准装备'}
-                            {equip.weight ? ` · ${equip.weight}kg` : ''}
-                          </Text>
+                            <Text className={styles.equipDesc}>
+                              {equip.notes || equip.subCategory || '标准装备'}
+                              {equip.weight ? ` · ${equip.weight}kg` : ''}
+                            </Text>
+                          </View>
+                          <View className={styles.equipCount}>
+                            <Text className={classnames(styles.countReady, getCountClass(equip))}>
+                              {equip.prepared || 0}
+                            </Text>
+                            <Text className={styles.countTotal}>/{equip.quantity || 1}件</Text>
+                          </View>
                         </View>
-                        <View className={styles.equipCount}>
-                          <Text className={classnames(styles.countReady, getCountClass(equip))}>
-                            {equip.prepared || 0}
-                          </Text>
-                          <Text className={styles.countTotal}>/{equip.quantity || 1}件</Text>
-                        </View>
-                      </View>
-                    );
-                  })}
-                </View>
+                      );
+                    })}
+                  </View>
+                ) : (
+                  <View className={styles.catEmpty}>
+                    <Text className={styles.catEmptyIcon}>📭</Text>
+                    <Text className={styles.catEmptyText}>该分类暂无装备数据</Text>
+                    <Text className={styles.catEmptySub}>后续添加后将自动展示</Text>
+                  </View>
+                )}
               </View>
             );
           })
         ) : (
-          <View style={{ padding: 80, textAlign: 'center', background: '#fff', borderRadius: 20 }}>
-            <Text style={{ fontSize: 60 }}>🎒</Text>
-            <Text style={{ fontSize: 26, color: '#86909C', marginTop: 16, display: 'block' }}>
-              暂无{tab.find(t => t.key === activeTab)?.label}
-            </Text>
+          <View className={styles.pageEmpty}>
+            <Text className={styles.pageEmptyIcon}>🎒</Text>
+            <Text className={styles.pageEmptyTitle}>暂无{currentTabLabel}</Text>
+            <Text className={styles.pageEmptyDesc}>当前「{currentTabLabel}」分类下还没有装备</Text>
+            <Text className={styles.pageEmptyHint}>📌 可以切换到其他分类查看，或后续在该分类下添加装备</Text>
+            <View className={styles.tabChips}>
+              {tabs.map(t => (
+                <View
+                  key={t.key}
+                  className={classnames(styles.chip, { [styles.chipActive]: activeTab === t.key })}
+                  onClick={() => setActiveTab(t.key)}
+                >
+                  查看{t.label}
+                </View>
+              ))}
+            </View>
           </View>
         )}
 

@@ -36,6 +36,86 @@
   z-index: 1;
 }
 
+.teamFilterSection {
+  position: relative;
+  z-index: 1;
+  margin-top: 24rpx;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20rpx;
+  padding: 20rpx;
+  backdrop-filter: blur(10px);
+}
+
+.teamFilterLabel {
+  font-size: 24rpx;
+  opacity: 0.95;
+  margin-bottom: 14rpx;
+  display: flex;
+  align-items: center;
+  line-height: 1.5;
+}
+
+.teamFilterScroll {
+  display: flex;
+  gap: 12rpx;
+  white-space: nowrap;
+  overflow-x: auto;
+  margin-bottom: 14rpx;
+}
+
+.teamChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 14rpx 24rpx;
+  background: rgba(255, 255, 255, 0.25);
+  border: 2rpx solid rgba(255, 255, 255, 0.4);
+  border-radius: 40rpx;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.teamChipActive {
+  background: #fff;
+  border-color: #fff;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.15);
+
+  .teamChipIcon,
+  .teamChipText {
+    color: #1677FF;
+    font-weight: 600;
+  }
+}
+
+.teamChipIcon {
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+.teamChipText {
+  font-size: 24rpx;
+  color: #fff;
+}
+
+.teamStatsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  padding-top: 14rpx;
+  border-top: 2rpx dashed rgba(255, 255, 255, 0.25);
+}
+
+.teamStatTag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 22rpx;
+  padding: 6rpx 16rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 16rpx;
+  color: #fff;
+  line-height: 1.5;
+}
+
 .tabs {
   display: flex;
   gap: 12rpx;

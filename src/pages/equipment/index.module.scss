@@ -335,3 +335,87 @@
   text-align: center;
   box-shadow: 0 8rpx 24rpx rgba(46, 125, 50, 0.3);
 }
+
+.catEmpty {
+  padding: 40rpx 28rpx;
+  text-align: center;
+}
+
+.catEmptyIcon {
+  font-size: 48rpx;
+  opacity: 0.6;
+}
+
+.catEmptyText {
+  font-size: 26rpx;
+  color: #86909C;
+  margin-top: 12rpx;
+  display: block;
+}
+
+.catEmptySub {
+  font-size: 22rpx;
+  color: #C9CDD4;
+  margin-top: 6rpx;
+  display: block;
+}
+
+.pageEmpty {
+  padding: 80rpx 40rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.pageEmptyIcon {
+  font-size: 80rpx;
+}
+
+.pageEmptyTitle {
+  font-size: 32rpx;
+  color: #1D2129;
+  font-weight: 700;
+  margin-top: 20rpx;
+  display: block;
+}
+
+.pageEmptyDesc {
+  font-size: 26rpx;
+  color: #4E5969;
+  margin-top: 10rpx;
+  display: block;
+  line-height: 1.6;
+}
+
+.pageEmptyHint {
+  font-size: 22rpx;
+  color: #86909C;
+  margin-top: 16rpx;
+  display: block;
+  line-height: 1.6;
+}
+
+.tabChips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16rpx;
+  margin-top: 40rpx;
+}
+
+.chip {
+  padding: 14rpx 28rpx;
+  background: #F2F3F5;
+  color: #4E5969;
+  border-radius: 40rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.chipActive {
+  background: linear-gradient(135deg, #2E7D32 0%, #66BB6A 100%);
+  color: #fff;
+  box-shadow: 0 4rpx 12rpx rgba(46, 125, 50, 0.25);
+}

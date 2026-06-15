@@ -487,3 +487,196 @@
   padding: 6rpx 16rpx;
   border-radius: 16rpx;
 }
+
+.severityGroupHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 20rpx;
+  background: #FAFBFC;
+  border-left: 8rpx solid #2E7D32;
+  border-radius: 12rpx;
+  margin-bottom: 16rpx;
+  margin-top: 8rpx;
+}
+
+.severityGroupNum {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  border: 3rpx solid #2E7D32;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 22rpx;
+}
+
+.severityGroupTitle {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1D2129;
+  display: block;
+  line-height: 1.4;
+}
+
+.severityGroupHint {
+  font-size: 22rpx;
+  color: #86909C;
+  display: block;
+  line-height: 1.4;
+  margin-top: 4rpx;
+}
+
+.categoryGroupHeader {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 16rpx;
+  background: #F2F3F5;
+  border-radius: 12rpx;
+  margin-bottom: 14rpx;
+  margin-top: 8rpx;
+}
+
+.categoryGroupTitle {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1D2129;
+}
+
+.drillModalMask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 999;
+  display: flex;
+  align-items: flex-end;
+}
+
+.drillModal {
+  width: 100%;
+  background: #fff;
+  border-top-left-radius: 32rpx;
+  border-top-right-radius: 32rpx;
+  max-height: 85vh;
+  overflow: hidden;
+}
+
+.drillModalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx 32rpx 20rpx;
+  border-bottom: 2rpx solid #F2F3F5;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 10;
+}
+
+.drillModalTitle {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1D2129;
+}
+
+.drillModalClose {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: #F2F3F5;
+  color: #4E5969;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+}
+
+.drillCard {
+  margin: 16rpx 24rpx;
+  background: #FAFBFC;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.drillCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14rpx 20rpx;
+  background: #F2F3F5;
+}
+
+.drillTime {
+  font-size: 22rpx;
+  color: #86909C;
+  font-weight: 500;
+}
+
+.drillResult {
+  font-size: 22rpx;
+  font-weight: 600;
+  padding: 4rpx 16rpx;
+  border-radius: 16rpx;
+}
+
+.drillSuccess {
+  background: rgba(46, 125, 50, 0.1);
+  color: #2E7D32;
+}
+
+.drillPartial {
+  background: rgba(250, 173, 20, 0.12);
+  color: #D48806;
+}
+
+.drillContact {
+  font-size: 26rpx;
+  color: #1D2129;
+  font-weight: 500;
+  padding: 12rpx 12rpx 4rpx;
+  display: block;
+  line-height: 1.5;
+}
+
+.drillNote {
+  font-size: 24rpx;
+  color: #4E5969;
+  padding: 4rpx 12rpx;
+  display: block;
+  line-height: 1.6;
+}
+
+.drillNote2 {
+  font-size: 22rpx;
+  color: #86909C;
+  padding: 4rpx 12rpx;
+  display: block;
+  line-height: 1.6;
+}
+
+.drillPreview {
+  margin-top: 16rpx;
+  padding: 18rpx 24rpx;
+  background: linear-gradient(135deg, #F9F0FF 0%, #EFDBFF 100%);
+  border-radius: 16rpx;
+}
+
+.drillPreviewTime {
+  font-size: 22rpx;
+  color: #86909C;
+  display: block;
+  line-height: 1.5;
+}
+
+.drillPreviewText {
+  font-size: 24rpx;
+  color: #722ED1;
+  font-weight: 500;
+  margin-top: 6rpx;
+  display: block;
+  line-height: 1.5;
+}
