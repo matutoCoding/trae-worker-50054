@@ -445,3 +445,13 @@
   font-size: 20rpx;
   color: #86909C;
 }
+
+.statusSuccess {
+  background: rgba(46, 125, 50, 0.12);
+  color: #2E7D32;
+}
+
+.statusFail {
+  background: rgba(250, 173, 20, 0.12);
+  color: #D48806;
+}

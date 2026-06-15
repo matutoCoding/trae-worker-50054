@@ -9,15 +9,36 @@ import classnames from 'classnames';
 
 const RouteDetailPage: React.FC = () => {
   const router = useRouter();
-  const routeId = router.params.id || 'r1';
-  const { getRouteById, teams } = useAppStore();
+  const routeId = router.params.id || 'r001';
+  const { getRouteById, teams, guides } = useAppStore();
 
-  const route = useMemo(() => getRouteById(routeId), [getRouteById, routeId]);
+  const route = useMemo(() => {
+    let r = getRouteById(routeId);
+    if (!r) {
+      const { routes } = useAppStore.getState();
+      r = routes[0];
+    }
+    return r;
+  }, [getRouteById, routeId]);
 
   const relatedTeams = useMemo(() => {
     if (!route) return [];
     return teams.filter(t => t.routeId === route.id).slice(0, 2);
   }, [route, teams]);
+
+  const inProgressTeamsCount = useMemo(() => {
+    if (!route) return 0;
+    return teams.filter(t => t.routeId === route.id && (t.status === 'recruiting' || t.status === 'ongoing' || t.status === 'confirmed')).length;
+  }, [route, teams]);
+
+  const assignedGuide = useMemo(() => {
+    if (!route) return null;
+    const teamWithGuide = teams.find(t => t.routeId === route!.id && t.guideId);
+    if (teamWithGuide?.guideId) {
+      return guides.find(g => g.id === teamWithGuide.guideId) || null;
+    }
+    return guides.find(g => g.status === 'available') || null;
+  }, [route, teams, guides]);
 
   if (!route) {
     return (
@@ -29,14 +50,51 @@ const RouteDetailPage: React.FC = () => {
     );
   }
 
+  const locationText = (() => {
+    const name = route.mountainName || route.name;
+    if (name.includes('四姑娘山')) return '四川·阿坝';
+    if (name.includes('哈巴')) return '云南·香格里拉';
+    if (name.includes('半脊')) return '四川·理县';
+    if (name.includes('慕士塔格')) return '新疆·喀什';
+    if (name.includes('那玛')) return '四川·甘孜';
+    if (name.includes('玉珠')) return '青海·格尔木';
+    return '中国西部山区';
+  })();
+
+  const mountainRange = (() => {
+    const name = route.mountainName || route.name;
+    if (name.includes('四姑娘山')) return '邛崃山脉';
+    if (name.includes('哈巴')) return '横断山脉';
+    if (name.includes('半脊')) return '邛崃山脉';
+    if (name.includes('慕士塔格')) return '帕米尔高原';
+    if (name.includes('那玛')) return '横断山脉';
+    if (name.includes('玉珠')) return '昆仑山脉';
+    return '西部山脉';
+  })();
+
+  const depositPercent = Math.round(route.price * 0.3 / 100) * 100 / route.price * 100;
+
   const handleBook = () => {
     console.log('[RouteDetail] Book route:', route.id);
-    Taro.showToast({ title: '已发起团队报名申请', icon: 'success' });
+    Taro.showModal({
+      title: '确认报名',
+      content: `线路：${route.name}\n价格：¥${route.price.toLocaleString()}/人\n成团人数：${route.minTeamSize}-${route.maxTeamSize}人\n\n是否确认发起团队报名申请？`,
+      confirmText: '确认报名',
+      cancelText: '再想想',
+      success: (res) => {
+        if (res.confirm) {
+          Taro.showToast({ title: '已发起团队报名申请', icon: 'success' });
+        }
+      }
+    });
   };
 
   const handleContact = () => {
     console.log('[RouteDetail] Contact guide');
-    Taro.makePhoneCall({ phoneNumber: '13800138000' }).catch(() => {});
+    const phone = assignedGuide?.phone || '13800001001';
+    Taro.makePhoneCall({ phoneNumber: phone }).catch(() => {
+      Taro.showToast({ title: '拨号失败，请稍后重试', icon: 'none' });
+    });
   };
 
   const getCardValueClass = (key: string) => {
@@ -57,32 +115,32 @@ const RouteDetailPage: React.FC = () => {
             <Text>{route.name}</Text>
             <DifficultyBadge level={route.difficulty} size="md" />
           </View>
-          <Text className={styles.bannerSubtitle}>📍 {route.location} · {route.mountainRange}</Text>
+          <Text className={styles.bannerSubtitle}>📍 {locationText} · {mountainRange}</Text>
         </View>
       </View>
 
       <View className={styles.infoCards}>
         <View className={styles.infoCard}>
           <Text className={classnames(styles.infoCardValue, getCardValueClass('altitude'))}>
-            {formatAltitude(route.summitAltitude)}
+            {formatAltitude(route.maxAltitude)}
           </Text>
           <Text className={styles.infoCardLabel}>最高海拔</Text>
         </View>
         <View className={styles.infoCard}>
           <Text className={classnames(styles.infoCardValue, getCardValueClass('days'))}>
-            {route.durationDays}天
+            {route.duration}天
           </Text>
           <Text className={styles.infoCardLabel}>行程天数</Text>
         </View>
         <View className={styles.infoCard}>
           <Text className={classnames(styles.infoCardValue, getCardValueClass('distance'))}>
-            {formatDistance(route.totalDistance)}
+            {formatDistance(route.distance)}
           </Text>
           <Text className={styles.infoCardLabel}>总里程</Text>
         </View>
         <View className={styles.infoCard}>
           <Text className={classnames(styles.infoCardValue, getCardValueClass('price'))}>
-            {route.teamsCount}
+            {inProgressTeamsCount || 1}
           </Text>
           <Text className={styles.infoCardLabel}>在发团队</Text>
         </View>
@@ -146,7 +204,7 @@ const RouteDetailPage: React.FC = () => {
             </View>
             <View className={styles.feeItem}>
               <Text className={styles.feeItemLabel}>定金比例</Text>
-              <Text className={styles.feeItemValue}>{route.depositPercent}%</Text>
+              <Text className={styles.feeItemValue}>{Math.round(depositPercent)}%</Text>
             </View>
             <View className={styles.feeItem}>
               <Text className={styles.feeItemLabel}>成团人数</Text>
